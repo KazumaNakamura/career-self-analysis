@@ -1,151 +1,389 @@
 /* =========================================
-   善光会 適性診断テスト - logic
+   善光会適性診断テスト - logic
    ========================================= */
 (() => {
   'use strict';
 
-  // ----- Type definitions -----
-  const TYPES = {
-    H: {
-      code: 'H',
-      label: 'Type H｜ヒューマンケア型',
-      icon: '🤝',
-      color: '#e76f73',
-      catch: '一人ひとりに、諦めない。',
-      headline: 'あなたの「寄り添う力」が、誰かの「生きる喜び」になる',
-      strengths: ['傾聴力', '感受性', '信頼関係構築', '丁寧さ', '人間らしさの尊重'],
-      scene: '直接介護・生活リハビリ・認知症ケア・グループホーム',
-      body: 'あなたは、目の前の人にとことん向き合う共感力の持ち主です。相手の気持ちや変化を敏感に感じ取り、「その人らしさ」を大切にしながら関わることができます。善光会が掲げる「諦めない介護」—お客様が自ら感じ、考え、行動し続けることをサポートするケア—を最も自然に体現できるタイプです。利用者様との日々の関わりのなかで、小さな変化を見逃さず、感動のある介護を実現していけます。フロース・バタフライヒル・フラクタルビレッジのような現場で、あなたの人間力は大きく輝くでしょう。',
-      subShort: '人と深く関わり、信頼で支える「寄り添う力」が強み。'
-    },
-    I: {
-      code: 'I',
-      label: 'Type I｜イノベーター型',
-      icon: '💡',
-      color: '#4f8cc9',
-      catch: '仕組みを変えて、ケアを変える。',
-      headline: '「もっと良くできる」と思う気持ちが、業界を変える力になる',
-      strengths: ['論理思考', '問題発見力', 'ツール活用', '改善志向', '効率化'],
-      scene: '介護DX推進・業務改善・SMART/SCOP/CareTechなどのプロジェクト',
-      body: 'あなたは、現状に満足せず「もっとうまくできるはずだ」を追い求める改善志向の持ち主です。問題の構造を整理し、新しいやり方を試すことにわくわく感を覚えるタイプです。善光会は「真の介護DX」として、効率化だけでなくケアの質向上と経営高度化を両立させるオペレーションモデルの進化に挑んでいます。AIやICTをケアの現場に組み込む最前線のプロジェクトでも、あなたの発想力と行動力は重要な推進力になります。介護の「当たり前」を変えていく場所で、あなたらしく活躍できます。',
-      subShort: '現場の仕組みを設計し直す「改善・テクノロジー志向」が強み。'
-    },
-    T: {
-      code: 'T',
-      label: 'Type T｜チームビルダー型',
-      icon: '🏅',
-      color: '#6cae6c',
-      catch: 'チームで動けば、不可能はない。',
-      headline: 'あなたが「軸」になるとき、チームは最大限に動き出す',
-      strengths: ['コミュニケーション力', '連携力', '場を整える力', '調整力', '育成'],
-      scene: 'フロア・チームリード、他職種連携、新人育成、チームマネジメント',
-      body: 'あなたは、周囲を巻き込みながら「チームとして動く」ことに長けた存在です。誰かが困っていれば手を止めてフォローし、場の雰囲気をつくることを自然にやってのけます。介護の現場は、看護・リハビリ・相談員・調理など多職種が連携する場所。信頼関係と調整力を持つあなたのような人材が、チームの底力を引き出します。善光会が大切にする「組織力の強化」に最も直接的に貢献できるタイプです。リーダーとして後輩を育て、組織をつくっていく道があなたを待っています。',
-      subShort: '多職種をまとめ、チームの底力を引き出す「組織を動かす力」が強み。'
-    },
-    V: {
-      code: 'V',
-      label: 'Type V｜ビジョナリー型',
-      icon: '🌏',
-      color: '#c98ad1',
-      catch: '介護から、社会を変える。',
-      headline: 'あなたの「変えたい」という想いが、業界の未来をつくる',
-      strengths: ['俯瞰的視点', '発信力', '社会課題への感度', '使命感', '持続可能性'],
-      scene: '善光総合研究所との連携・広報・業界発信・外部連携',
-      body: 'あなたは、目の前の仕事の先にある「社会全体への意味」を見つめられる大局観を持つタイプです。なぜこの仕事をするのか、どんな社会を実現したいのか——そうした問いを自分の中に持ち、行動の軸にしています。善光会は「持続可能な福祉を形づくるため、想いと行動を発信し、社会を共振させ変化させる」ことをビジョンに掲げており、日経新聞掲載・国際交流・業界研究など、その発信力は国内外から注目されています。あなたの「社会を変えたい」という視座を、組織全体の力に変えられる環境がここにあります。',
-      subShort: '社会全体への意義から仕事を捉える「使命感・発信力」が強み。'
-    }
-  };
-
-  // 同点時の優先順序
-  const TYPE_PRIORITY = ['H', 'I', 'T', 'V'];
-
-  // ----- Questions (推奨順: H-1, I-1, T-1, V-1, H-2, ...) -----
-  const QUESTIONS = [
-    { id: 'H-1', type: 'H', text: '友人や家族が落ち込んでいるとき、何も言わなくてもそばにいることが自然にできる。' },
-    { id: 'I-1', type: 'I', text: '「もっとうまいやり方があるはずだ」と感じると、つい考え込んでしまう。' },
-    { id: 'T-1', type: 'T', text: 'グループ活動やプロジェクトで、自然とまとめ役や調整役になることが多い。' },
-    { id: 'V-1', type: 'V', text: '自分の仕事や活動が、社会や誰かの未来につながっていると感じたい。' },
-
-    { id: 'H-2', type: 'H', text: '相手の表情や声のトーンから、気分の変化に気づくことがよくある。' },
-    { id: 'I-2', type: 'I', text: '新しいアプリやツール、サービスを見つけると、試してみたくなる。' },
-    { id: 'T-2', type: 'T', text: '自分が目立つことより、チームとして良い結果を出すことのほうが大切だ。' },
-    { id: 'V-2', type: 'V', text: '社会問題・医療・福祉・環境などのニュースが気になって、つい読んでしまう。' },
-
-    { id: 'H-3', type: 'H', text: '「ありがとう」と言ってもらえることが、自分のやる気や喜びに直結している。' },
-    { id: 'I-3', type: 'I', text: '学校の課題やアルバイトで、やり方を工夫して効率を上げた経験がある。' },
-    { id: 'T-3', type: 'T', text: '困っている人がいると、自分の手が止まっていても助けたくなる。' },
-    { id: 'V-3', type: 'V', text: '自分の考えや意見を、文章・プレゼン・SNSなどで表現するのが好きだ。' },
-
-    { id: 'H-4', type: 'H', text: '誰かのために動いたことが「役に立てた」と感じる瞬間が、一番の充実感だ。' },
-    { id: 'I-4', type: 'I', text: '問題が起きたとき、「なぜ起きたのか」の原因をたどるのが好きだ。' },
-    { id: 'T-4', type: 'T', text: '場の空気が悪くなったとき、場を和ませたり話し合いを前に進めるのが得意だ。' },
-    { id: 'V-4', type: 'V', text: '「何のためにやっているのか」という意味や目的を、仕事の軸にしたい。' },
-
-    { id: 'H-5', type: 'H', text: '人と深く関わることで、自分自身も成長できると感じる。' },
-    { id: 'I-5', type: 'I', text: '「今のままでいい」より「変えてみたい」と思う気持ちが強い。' },
-    { id: 'T-5', type: 'T', text: '職場や仲間との信頼関係を、仕事のパフォーマンスと同じくらい大切にしたい。' },
-    { id: 'V-5', type: 'V', text: '将来は、仕事を通じて社会に何らかの影響を与えたいと思っている。' }
-  ];
-
   const SCALE_LABELS = [
-    'まったくあてはまらない',
-    'あまりあてはまらない',
+    'かなりちがう',
+    '少しちがう',
     'どちらともいえない',
-    'ややあてはまる',
-    'とてもよくあてはまる'
+    '少し近い',
+    'かなり近い'
   ];
 
   const SCALE_TICK_LABELS = [
-    'まったく<br>あてはまらない',
-    'あまり<br>あてはまらない',
+    'かなり<br>ちがう',
+    '少し<br>ちがう',
     'どちらとも<br>いえない',
-    'やや<br>あてはまる',
-    'とてもよく<br>あてはまる'
+    '少し<br>近い',
+    'かなり<br>近い'
   ];
 
-  // ----- State -----
-  const state = {
-    currentIndex: 0,
-    answers: new Array(QUESTIONS.length).fill(null)
+  const STAGE_ORDER = ['strength', 'motivation'];
+  const TRAIT_ORDER = {
+    strength: ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'],
+    motivation: ['I', 'J', 'K', 'L', 'M', 'N', 'O', 'P']
+  };
+  const TYPE_ORDER = ['H', 'I', 'T', 'V'];
+
+  const STAGES = {
+    strength: {
+      key: 'strength',
+      step: '第1段階',
+      title: '強み・行動特性',
+      introLead: 'まずは、普段どんな動き方をしやすいかを見ていきます。理想の自分ではなく、最近の自分に近いほうを選んでください。',
+      points: ['人への関わり方', 'チームでの動き方', '進め方のクセ', '丁寧さや安定感'],
+      questionContext: '授業・バイト・サークル・日常を思い浮かべてください',
+      questionTip: '理想の自分ではなく、最近の自分に近いほうを選んでください。'
+    },
+    motivation: {
+      key: 'motivation',
+      step: '第2段階',
+      title: 'やりがい・動機づけ',
+      introLead: '次に、何があるとやる気が高まりやすいかを見ていきます。授業・バイト・サークルで気持ちが動いた場面を思い浮かべてください。',
+      points: ['意味や納得感', '成長実感', '興味の持てる対象', '責任感や競争・報酬', '安定や裁量'],
+      questionContext: '授業・バイト・サークルで気持ちが動いた場面を思い浮かべてください',
+      questionTip: '気持ちが動いた場面に近いほうを、深く考えすぎず選んでください。'
+    }
   };
 
-  // ----- DOM helpers -----
-  const $ = (sel) => document.querySelector(sel);
+  const TRAITS = {
+    A: {
+      code: 'A',
+      stage: 'strength',
+      name: '共感支援',
+      description: '相手の気持ちや状況を受け取り、安心してもらえる関わり方をしやすい傾向。',
+      resultPhrase: '相手が話しやすい空気をつくり、関わり方を調整できる',
+      supportPhrase: '人とのやり取りがあること',
+      fitTags: ['人とのやり取りがある', '相手に合わせた関わり方ができる', '安心感をつくる役割がある'],
+      loadTags: ['人とほとんど関わらない', '相手の反応を気にせず早さだけを求められる', '気持ちより結論だけが重視される']
+    },
+    B: {
+      code: 'B',
+      stage: 'strength',
+      name: '観察配慮',
+      description: '小さな変化や場の空気を捉え、対応を調整しやすい傾向。',
+      resultPhrase: '人や場の変化に気づき、対応を変えられる',
+      supportPhrase: '周囲の変化に気づける余地があること',
+      fitTags: ['人とのやり取りがある', '場の変化に気づける余地がある', 'チームで支え合える'],
+      loadTags: ['周囲の変化に気づく余地がないほど慌ただしい', '場の様子を見ずに進めることが多い', '一方的なやり取りが続く']
+    },
+    C: {
+      code: 'C',
+      stage: 'strength',
+      name: '協働調整',
+      description: '周囲と役割を合わせながら、全体が回る状態をつくりやすい傾向。',
+      resultPhrase: '周囲と役割を合わせ、全体の流れを整えられる',
+      supportPhrase: 'チームで支え合えること',
+      fitTags: ['チームで支え合える', '役割や期待がある程度はっきりしている', '周囲と相談しながら進められる'],
+      loadTags: ['チーム連携がほぼなく、個人戦が強い', '相談せずに各自で進めることが多い', '役割の重なりや衝突が多い']
+    },
+    D: {
+      code: 'D',
+      stage: 'strength',
+      name: '主体推進',
+      description: '必要なことを自分から見つけ、先に動きやすい傾向。',
+      resultPhrase: '必要なことを自分から見つけ、先に動ける',
+      supportPhrase: '自分から動ける余地があること',
+      fitTags: ['自分から動ける余地がある', '役割や期待がある程度はっきりしている', '立ち上げや初動が必要な場面がある'],
+      loadTags: ['自分から動ける余地が少ない', '待ち時間や指示待ちが多い', '必要以上に細かく管理される']
+    },
+    E: {
+      code: 'E',
+      stage: 'strength',
+      name: '改善工夫',
+      description: 'より良いやり方を考え、進め方を工夫しやすい傾向。',
+      resultPhrase: '進め方を工夫して、少しずつ良くできる',
+      supportPhrase: '工夫や改善の余地があること',
+      fitTags: ['工夫や改善の余地がある', 'やり方を見直せる', '少しずつ良くしていける'],
+      loadTags: ['やり方を変えられず単調作業だけが続く', '工夫が歓迎されにくい', '改善しても反映されにくい']
+    },
+    F: {
+      code: 'F',
+      stage: 'strength',
+      name: '分析探究',
+      description: '原因や構造を整理し、理解しながら進めやすい傾向。',
+      resultPhrase: '流れや原因を整理しながら考えられる',
+      supportPhrase: '全体像や理由を整理できること',
+      fitTags: ['全体像や理由を整理できる', '考えてから進められる', '学びや振り返りがある'],
+      loadTags: ['理由よりスピードだけを求められる', '振り返りや整理の時間がない', '全体像が見えないまま進む']
+    },
+    G: {
+      code: 'G',
+      stage: 'strength',
+      name: '正確実行',
+      description: '抜け漏れやミスを減らし、丁寧にやり切りやすい傾向。',
+      resultPhrase: '抜け漏れを防ぎ、丁寧にやり切れる',
+      supportPhrase: '正確さが大事にされること',
+      fitTags: ['正確さが大事にされる', '確認する時間がある', '手順や基準がある程度はっきりしている'],
+      loadTags: ['確認の余裕がなくミスが起きやすい', 'ルールが曖昧なまま進む', '雑なスピードだけが求められる']
+    },
+    H: {
+      code: 'H',
+      stage: 'strength',
+      name: '継続安定',
+      description: '派手さよりも、必要なことを安定して続けやすい傾向。',
+      resultPhrase: 'やるべきことを安定して積み上げられる',
+      supportPhrase: '安定したペースで取り組めること',
+      fitTags: ['コツコツ積み上げられる', '見通しを持って進められる', '安定したペースで取り組める'],
+      loadTags: ['変化が激しすぎてペースが保てない', '短期間で次々やり方が変わる', '落ち着いて積み上げる時間がない']
+    },
+    I: {
+      code: 'I',
+      stage: 'motivation',
+      name: '意義志向',
+      description: '仕事の意味や、誰の役に立つかが見えると意欲が高まりやすい傾向。',
+      resultPhrase: '仕事の意味や役立ち感が見えること',
+      supportPhrase: '仕事の意味が見えやすいこと',
+      fitTags: ['仕事の意味が見えやすい', '誰の役に立つかが感じられる', '目的が共有されている'],
+      loadTags: ['意味づけが見えない単調作業だけが続く', '誰の役に立つかが見えにくい', '目的が共有されないまま進む']
+    },
+    J: {
+      code: 'J',
+      stage: 'motivation',
+      name: '成長挑戦',
+      description: '少し難しいことや新しい役割に取り組むことで、やる気が出やすい傾向。',
+      resultPhrase: '成長できる実感があること',
+      supportPhrase: '成長実感を得やすいこと',
+      fitTags: ['少し背伸びできる挑戦がある', '成長実感を得やすい', '新しい役割に挑戦できる'],
+      loadTags: ['成長の手応えがない', '挑戦や学びの余地が少ない', '同じことだけが続きやすい']
+    },
+    K: {
+      code: 'K',
+      stage: 'motivation',
+      name: '興味関心',
+      description: '気になるテーマや対象があると、自発的に深掘りしやすい傾向。',
+      resultPhrase: '興味を持てるテーマに触れられること',
+      supportPhrase: '興味の持てるテーマに触れられること',
+      fitTags: ['興味の持てるテーマに触れられる', '学ぶ余白がある', '面白いと思える対象がある'],
+      loadTags: ['興味を持てる対象がまったく見つからない', '知りたいことを深めにくい', '面白さを感じにくい作業ばかりが続く']
+    },
+    L: {
+      code: 'L',
+      stage: 'motivation',
+      name: '責任感',
+      description: '任されたことを果たしたい、自分の役割をきちんと持ちたいと感じやすい傾向。',
+      resultPhrase: '自分の役割や責任がはっきりしていること',
+      supportPhrase: '任された範囲が明確なこと',
+      fitTags: ['役割や期待がある程度はっきりしている', '任された範囲が明確', '責任を持ってやり切れる'],
+      loadTags: ['役割が曖昧なまま責任だけ重い', '任された範囲がわかりにくい', '期待だけ高く基準が見えにくい']
+    },
+    M: {
+      code: 'M',
+      stage: 'motivation',
+      name: '競争志向',
+      description: '目標、比較、記録更新などがあると力が出やすい傾向。',
+      resultPhrase: '目標や比較で前進を実感できること',
+      supportPhrase: '目標が見えやすいこと',
+      fitTags: ['目標が見えやすい', '成果比較や記録更新がある', '前進を実感しやすい'],
+      loadTags: ['目標や基準が見えにくい', '頑張りの手応えを感じにくい', '良くなったかどうかがわかりにくい']
+    },
+    N: {
+      code: 'N',
+      stage: 'motivation',
+      name: '報酬志向',
+      description: '評価、待遇、対価が明確だと納得して頑張りやすい傾向。',
+      resultPhrase: '頑張りが評価や条件に返ってくること',
+      supportPhrase: '頑張りが評価として見えやすいこと',
+      fitTags: ['頑張りが評価として見えやすい', '条件や待遇が明確', '努力と見返りのつながりがわかりやすい'],
+      loadTags: ['評価や条件が不透明', '努力がどう返るか見えにくい', '頑張りと見返りが結びつきにくい']
+    },
+    O: {
+      code: 'O',
+      stage: 'motivation',
+      name: '安定志向',
+      description: '見通しが立つ環境や落ち着いた働き方に安心感を持ちやすい傾向。',
+      resultPhrase: '見通しが立ち、落ち着いて進められること',
+      supportPhrase: '見通しが立つこと',
+      fitTags: ['見通しが立つ', '落ち着いて進められる', '生活リズムや働き方が安定している'],
+      loadTags: ['変化が激しすぎて見通しが立ちにくい', '落ち着く前に次の対応が来る', '生活リズムが崩れやすい']
+    },
+    P: {
+      code: 'P',
+      stage: 'motivation',
+      name: '裁量志向',
+      description: '自分で考えて進められる余地があると、意欲が高まりやすい傾向。',
+      resultPhrase: '任された範囲の中で自分で工夫できること',
+      supportPhrase: '裁量はあるが丸投げではないこと',
+      fitTags: ['裁量はあるが丸投げではない', '自分なりの工夫ができる', '任される範囲が明確'],
+      loadTags: ['細かく決められすぎて工夫しにくい', '自由だけあって支えがない', '自分で決められる余地がほとんどない']
+    }
+  };
+
+  const TYPES = {
+    H: {
+      code: 'H',
+      fullLabel: 'Type H｜ヒューマンケア型',
+      label: 'ヒューマンケア型',
+      icon: '🤝',
+      color: '#d07b81',
+      summary: '人への配慮や支援の強みが高く、意味や責任を感じられる場で力が出やすいタイプ。',
+      traits: ['A', 'B', 'C', 'I', 'L']
+    },
+    I: {
+      code: 'I',
+      fullLabel: 'Type I｜イノベーター型',
+      label: 'イノベーター型',
+      icon: '💡',
+      color: '#5d8ec1',
+      summary: '工夫、分析、主体性が強く、成長や興味、裁量がある場で伸びやすいタイプ。',
+      traits: ['D', 'E', 'F', 'J', 'K', 'P']
+    },
+    T: {
+      code: 'T',
+      fullLabel: 'Type T｜チームビルダー型',
+      label: 'チームビルダー型',
+      icon: '🏅',
+      color: '#7ea97f',
+      summary: '連携、正確さ、継続性が強く、安定したチーム運営の中で信頼を積み上げやすいタイプ。',
+      traits: ['C', 'G', 'H', 'L', 'O']
+    },
+    V: {
+      code: 'V',
+      fullLabel: 'Type V｜ビジョナリー型',
+      label: 'ビジョナリー型',
+      icon: '🌏',
+      color: '#a48fc4',
+      summary: '主体性と俯瞰性を持ち、意味や裁量、挑戦のある場で方向性をつくりやすいタイプ。',
+      traits: ['D', 'F', 'I', 'M', 'P']
+    }
+  };
+
+  const QUESTIONS = [
+    { id: 'A-1', trait: 'A', text: '授業やバイトで、相手が話しにくそうにしているときは、すぐ用件に入るより話しやすい空気をつくろうとする。' },
+    { id: 'E-1', trait: 'E', text: 'レポート作成や日々の作業を何度かやるうちに、「この順番のほうが楽だな」と工夫することがある。' },
+    { id: 'C-1', trait: 'C', text: '授業のグループ課題やサークルの準備では、自分の担当だけでなく全体の進みも気になる。' },
+    { id: 'G-1', trait: 'G', text: '提出や送信の前に、抜けや間違いがないか一度見直すことが多い。' },
+    { id: 'B-1', trait: 'B', text: '話している相手の表情や返事を見て、「今は伝わっていないかも」と感じることがある。' },
+    { id: 'F-1', trait: 'F', text: '発表や作業がうまくいかなかったとき、「どこでズレたのか」を振り返りたくなる。' },
+    { id: 'D-1', trait: 'D', text: 'やることが見えたら、「やっておいて」と言われる前に手をつけることが多い。' },
+    { id: 'H-1', trait: 'H', text: '目立つ役割でなくても、決めたことをコツコツ続けるのは苦になりにくい。' },
+
+    { id: 'A-2', trait: 'A', text: '友人、後輩、初対面の人など、相手によって言い方や声のかけ方を変えることがある。' },
+    { id: 'E-2', trait: 'E', text: 'バイトや日常の流れを見て、「こうしたらもっとやりやすいかも」と考えることがある。' },
+    { id: 'C-2', trait: 'C', text: 'みんなの意見が割れたとき、どちらかに乗るより、いったん整理して話を進めることがある。' },
+    { id: 'G-2', trait: 'G', text: '慣れている作業でも、必要な確認や手順は飛ばさないほうだ。' },
+    { id: 'B-2', trait: 'B', text: 'グループ作業や初対面の集まりで、誰が困っていそうかに気づくほうだ。' },
+    { id: 'F-2', trait: 'F', text: '新しい課題や役割では、いきなり動くより、まず全体の流れやルールをつかみたいほうだ。' },
+    { id: 'D-2', trait: 'D', text: '指示が少し曖昧でも、止まるより先にできるところから動くほうだ。' },
+    { id: 'H-2', trait: 'H', text: '忙しい時期でも、やることを順番に片づけていくほうが落ち着く。' },
+
+    { id: 'I-1', trait: 'I', text: '課題やバイトでも、「これが誰の役に立つのか」が見えると頑張りやすい。' },
+    { id: 'M-1', trait: 'M', text: '点数、順位、売上、記録など、目標が見えるとやる気が出やすい。' },
+    { id: 'K-1', trait: 'K', text: '気になるテーマがあると、授業に必要な分以上に調べてしまうことがある。' },
+    { id: 'O-1', trait: 'O', text: '予定ややることの見通しが立っているほうが、落ち着いて動きやすい。' },
+    { id: 'L-1', trait: 'L', text: '自分の担当に抜けがあると、あとで気づいても確認し直したくなる。' },
+    { id: 'P-1', trait: 'P', text: 'やり方を細かく決められるより、「ここは自分で考えていい」と言われるほうがやりやすい。' },
+    { id: 'J-1', trait: 'J', text: '少し難しそうでも、自分が成長できそうな役割だと引き受けてみたくなる。' },
+    { id: 'N-1', trait: 'N', text: '頑張りが評価、時給、任される役割として返ってくると、やる気が続きやすい。' },
+
+    { id: 'I-2', trait: 'I', text: '頼まれた作業でも、「なぜこれをやるのか」がわかると動きやすい。' },
+    { id: 'M-2', trait: 'M', text: '前より良い結果を出せたかどうかが、次のやる気につながりやすい。' },
+    { id: 'K-2', trait: 'K', text: '「これ面白いな」と思える課題やテーマだと、時間を忘れて集中しやすい。' },
+    { id: 'O-2', trait: 'O', text: '変化が多い毎日より、ある程度ペースが読める生活のほうが安心できる。' },
+    { id: 'L-2', trait: 'L', text: '自分が引き受けたことは、できるだけ途中で手放さずに終わらせたい。' },
+    { id: 'P-2', trait: 'P', text: '任される範囲が明確で、その中で自由に工夫できるとやる気が出る。' },
+    { id: 'J-2', trait: 'J', text: '前はできなかったことができるようになると、次も挑戦したくなる。' },
+    { id: 'N-2', trait: 'N', text: '将来の仕事を考えるとき、やりがいだけでなく給料や条件も大事だと思う。' }
+  ].map((question) => ({
+    ...question,
+    stage: TRAITS[question.trait].stage
+  }));
+
+  const state = {
+    currentIndex: 0,
+    answers: new Array(QUESTIONS.length).fill(null),
+    stagePrompt: null
+  };
+
+  const $ = (selector) => document.querySelector(selector);
 
   const screens = {
     start: $('#screen-start'),
     intro: $('#screen-intro'),
+    stage: $('#screen-stage'),
     question: $('#screen-question'),
     loading: $('#screen-loading'),
     result: $('#screen-result')
   };
 
   function showScreen(name) {
-    Object.values(screens).forEach((s) => s.classList.remove('is-active'));
+    Object.values(screens).forEach((screen) => screen.classList.remove('is-active'));
     screens[name].classList.add('is-active');
-    window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
+    window.scrollTo({ top: 0, behavior: 'auto' });
   }
 
-  // ----- Question rendering -----
+  function renderStagePrompt() {
+    const prompt = state.stagePrompt;
+    if (!prompt) return;
+
+    const stage = STAGES[prompt.stageKey];
+    $('#stage-kicker').textContent = prompt.stageKey === 'strength' ? 'STEP 1' : 'STEP 2';
+    $('#stage-title').textContent = stage.step + '｜' + stage.title;
+    $('#stage-lead').textContent = stage.introLead;
+
+    const list = $('#stage-points');
+    list.innerHTML = '';
+    stage.points.forEach((point) => {
+      const li = document.createElement('li');
+      li.textContent = point;
+      list.appendChild(li);
+    });
+
+    const backButton = $('#btn-stage-back');
+    const nextButton = $('#btn-stage-next');
+    backButton.textContent = prompt.backTarget === 'intro' ? '戻る' : '前の質問へ戻る';
+    nextButton.textContent = prompt.stageKey === 'strength' ? '第1段階をはじめる' : '第2段階へ進む';
+  }
+
+  function showStagePrompt(stageKey, nextIndex, backTarget, backIndex) {
+    state.stagePrompt = { stageKey, nextIndex, backTarget, backIndex };
+    renderStagePrompt();
+    showScreen('stage');
+  }
+
+  function goFromStagePrompt() {
+    if (!state.stagePrompt) return;
+    state.currentIndex = state.stagePrompt.nextIndex;
+    renderQuestion();
+    showScreen('question');
+  }
+
+  function goBackFromStagePrompt() {
+    if (!state.stagePrompt) return;
+    if (state.stagePrompt.backTarget === 'question') {
+      state.currentIndex = state.stagePrompt.backIndex;
+      renderQuestion();
+      showScreen('question');
+      return;
+    }
+    showScreen('intro');
+  }
+
   function renderQuestion() {
-    const q = QUESTIONS[state.currentIndex];
+    const question = QUESTIONS[state.currentIndex];
+    const stage = STAGES[question.stage];
     const total = QUESTIONS.length;
     const current = state.currentIndex + 1;
 
-    $('#question-title').textContent = q.text;
+    $('#question-stage-step').textContent = stage.step;
+    $('#question-stage-title').textContent = stage.title;
+    $('#question-context').textContent = stage.questionContext;
+    $('#question-tip').textContent = stage.questionTip;
+    $('#question-title').textContent = question.text;
+
     $('#q-current').textContent = String(current);
     $('#q-total').textContent = String(total);
+    const progress = ((current - 1) / total) * 100;
+    $('#progress-fill').style.width = progress + '%';
+    const progressBar = document.querySelector('.progress-bar');
+    progressBar.setAttribute('aria-valuemax', String(total));
+    progressBar.setAttribute('aria-valuenow', String(current - 1));
 
-    const fill = $('#progress-fill');
-    fill.style.width = ((current - 1) / total * 100) + '%';
-
-    const bar = document.querySelector('.progress-bar');
-    bar.setAttribute('aria-valuenow', String(current - 1));
-
-    // build slider
     const grid = $('#answer-grid');
-    grid.innerHTML = '';
     const stored = state.answers[state.currentIndex];
+    grid.innerHTML = '';
     grid.classList.toggle('is-untouched', stored === null);
 
     const axis = document.createElement('div');
@@ -158,22 +396,22 @@
     slider.max = '5';
     slider.step = '1';
     slider.value = String(stored !== null ? stored : 3);
-    slider.setAttribute('aria-label', 'あてはまり度（1〜5）');
+    slider.setAttribute('aria-label', '今の自分への近さ（1〜5）');
     slider.addEventListener('input', () => onSelectAnswer(Number(slider.value)));
     axis.appendChild(slider);
 
     const ticks = document.createElement('div');
     ticks.className = 'answer-ticks';
-    for (let n = 1; n <= 5; n++) {
+    for (let value = 1; value <= 5; value += 1) {
       const tick = document.createElement('button');
       tick.type = 'button';
-      tick.className = 'tick' + (stored === n ? ' is-active' : '') + (n === 1 ? ' tick--edge-start' : n === 5 ? ' tick--edge-end' : '');
-      tick.dataset.value = String(n);
-      tick.style.setProperty('--pos', ((n - 1) / 4) * 100 + '%');
+      tick.className = 'tick' + (stored === value ? ' is-active' : '') + (value === 1 ? ' tick--edge-start' : value === 5 ? ' tick--edge-end' : '');
+      tick.dataset.value = String(value);
+      tick.style.setProperty('--pos', ((value - 1) / 4) * 100 + '%');
       tick.innerHTML =
-        '<span class="tick-num">' + n + '</span>' +
-        '<span class="tick-label">' + SCALE_TICK_LABELS[n - 1] + '</span>';
-      tick.addEventListener('click', () => onSelectAnswer(n));
+        '<span class="tick-num">' + value + '</span>' +
+        '<span class="tick-label">' + SCALE_TICK_LABELS[value - 1] + '</span>';
+      tick.addEventListener('click', () => onSelectAnswer(value));
       ticks.appendChild(tick);
     }
     axis.appendChild(ticks);
@@ -181,24 +419,27 @@
 
     const hint = document.createElement('p');
     hint.className = 'slider-hint';
-    hint.textContent = 'スライダーを動かす、または数字をタップして回答';
+    hint.textContent = 'スライダーを動かすか、数字をタップして回答';
     grid.appendChild(hint);
 
     const currentAnswer = document.createElement('p');
     currentAnswer.className = 'answer-current' + (stored === null ? ' is-empty' : '');
     currentAnswer.id = 'answer-current';
     currentAnswer.setAttribute('aria-live', 'polite');
-    currentAnswer.textContent =
-      stored === null ? '現在の回答：未回答' : '現在の回答：' + formatScaleValue(stored);
+    currentAnswer.textContent = stored === null ? '現在の回答：未回答' : '現在の回答：' + formatScaleValue(stored);
     grid.appendChild(currentAnswer);
 
     updateSliderFill(Number(slider.value));
 
-    // navigation buttons
     $('#btn-prev').disabled = state.currentIndex === 0;
-    $('#btn-next').disabled = state.answers[state.currentIndex] === null;
-    $('#btn-next').textContent =
-      state.currentIndex === QUESTIONS.length - 1 ? '結果を見る →' : '次の質問 →';
+    $('#btn-next').disabled = stored === null;
+    if (state.currentIndex === 15) {
+      $('#btn-next').textContent = '第2段階へ →';
+    } else if (state.currentIndex === total - 1) {
+      $('#btn-next').textContent = '結果を見る →';
+    } else {
+      $('#btn-next').textContent = '次の質問 →';
+    }
   }
 
   function formatScaleValue(value) {
@@ -217,286 +458,330 @@
     const slider = document.getElementById('answer-range');
     if (slider) {
       slider.value = String(value);
-      $('#answer-grid').classList.remove('is-untouched');
       updateSliderFill(value);
-      document.querySelectorAll('#answer-grid .tick').forEach((t) => {
-        t.classList.toggle('is-active', Number(t.dataset.value) === value);
-      });
     }
+    $('#answer-grid').classList.remove('is-untouched');
+    document.querySelectorAll('#answer-grid .tick').forEach((tick) => {
+      tick.classList.toggle('is-active', Number(tick.dataset.value) === value);
+    });
+
     const currentAnswer = document.getElementById('answer-current');
     if (currentAnswer) {
       currentAnswer.classList.remove('is-empty');
       currentAnswer.textContent = '現在の回答：' + formatScaleValue(value);
     }
+
     $('#btn-next').disabled = false;
   }
 
   function goPrev() {
-    if (state.currentIndex > 0) {
-      state.currentIndex -= 1;
-      renderQuestion();
-    }
+    if (state.currentIndex === 0) return;
+    state.currentIndex -= 1;
+    renderQuestion();
   }
 
   function goNext() {
     if (state.answers[state.currentIndex] === null) return;
+    if (state.currentIndex === 15) {
+      showStagePrompt('motivation', 16, 'question', 15);
+      return;
+    }
     if (state.currentIndex < QUESTIONS.length - 1) {
       state.currentIndex += 1;
       renderQuestion();
-    } else {
-      goToResult();
+      return;
     }
+    goToResult();
   }
 
-  // ----- Scoring -----
-  function calculateScores() {
-    const scores = { H: 0, I: 0, T: 0, V: 0 };
-    QUESTIONS.forEach((q, idx) => {
-      const v = state.answers[idx] || 0;
-      scores[q.type] += v;
+  function calculateTraitScores() {
+    const scores = {};
+    Object.keys(TRAITS).forEach((code) => {
+      scores[code] = {
+        code,
+        score: 0,
+        count5: 0,
+        count4: 0,
+        stage: TRAITS[code].stage
+      };
+    });
+
+    QUESTIONS.forEach((question, index) => {
+      const answer = state.answers[index] || 0;
+      const traitScore = scores[question.trait];
+      traitScore.score += answer;
+      if (answer === 5) traitScore.count5 += 1;
+      if (answer === 4) traitScore.count4 += 1;
+    });
+
+    return scores;
+  }
+
+  function rankTraits(codes, traitScores) {
+    const orderIndex = new Map(codes.map((code, index) => [code, index]));
+    return [...codes].sort((left, right) => {
+      const a = traitScores[left];
+      const b = traitScores[right];
+      if (b.score !== a.score) return b.score - a.score;
+      if (b.count5 !== a.count5) return b.count5 - a.count5;
+      if (b.count4 !== a.count4) return b.count4 - a.count4;
+      return orderIndex.get(left) - orderIndex.get(right);
+    });
+  }
+
+  function calculateTypeScores(traitScores) {
+    const scores = {};
+    TYPE_ORDER.forEach((typeCode) => {
+      const type = TYPES[typeCode];
+      const total = type.traits.reduce((sum, traitCode) => sum + traitScores[traitCode].score, 0);
+      scores[typeCode] = Number((total / type.traits.length).toFixed(2));
     });
     return scores;
   }
 
-  function rankTypes(scores) {
-    // 高い順、同点はTYPE_PRIORITYで並べる
-    return [...TYPE_PRIORITY]
-      .sort((a, b) => {
-        if (scores[b] !== scores[a]) return scores[b] - scores[a];
-        return TYPE_PRIORITY.indexOf(a) - TYPE_PRIORITY.indexOf(b);
+  function rankTypes(typeScores) {
+    return [...TYPE_ORDER].sort((left, right) => {
+      if (typeScores[right] !== typeScores[left]) return typeScores[right] - typeScores[left];
+      return TYPE_ORDER.indexOf(left) - TYPE_ORDER.indexOf(right);
+    });
+  }
+
+  function buildIntegratedComment(strengthRank, motivationRank, mainType) {
+    const strengthA = TRAITS[strengthRank[0]].resultPhrase;
+    const strengthB = TRAITS[strengthRank[1]].resultPhrase;
+    const motivationA = TRAITS[motivationRank[0]].resultPhrase;
+    const motivationB = TRAITS[motivationRank[1]].resultPhrase;
+
+    return [
+      'あなたは、' + strengthA + '傾向と、' + strengthB + '傾向が特に表れやすいタイプです。',
+      motivationA + 'ことや、' + motivationB + 'ことがそろうと、持ち味がより発揮されやすくなります。',
+      mainType.summary
+    ].join('');
+  }
+
+  function collectTags(codes, field) {
+    const counts = new Map();
+    const firstSeen = new Map();
+
+    codes.forEach((code, codeIndex) => {
+      TRAITS[code][field].forEach((tag, tagIndex) => {
+        if (!counts.has(tag)) {
+          counts.set(tag, 0);
+          firstSeen.set(tag, codeIndex * 10 + tagIndex);
+        }
+        counts.set(tag, counts.get(tag) + 1);
       });
+    });
+
+    return [...counts.keys()]
+      .sort((left, right) => {
+        const countDiff = counts.get(right) - counts.get(left);
+        if (countDiff !== 0) return countDiff;
+        return firstSeen.get(left) - firstSeen.get(right);
+      })
+      .slice(0, 3);
   }
 
-  function confidenceMessage(diff) {
-    if (diff >= 8) return 'あなたの傾向はとてもはっきりしています';
-    if (diff >= 5) return '比較的はっきりした傾向があります';
-    if (diff >= 3) return '複数の要素をあわせ持つタイプです（サブタイプも確認してみてください）';
-    return 'バランス型。複数の状況で柔軟に対応できます';
+  function renderFeatureList(target, codes, traitScores) {
+    target.innerHTML = '';
+    codes.forEach((code, index) => {
+      const item = document.createElement('div');
+      item.className = 'feature-item';
+      item.innerHTML =
+        '<div class="feature-item__rank">' + (index + 1) + '</div>' +
+        '<div class="feature-item__body">' +
+          '<div class="feature-item__name-row">' +
+            '<p class="feature-item__name">' + TRAITS[code].name + '</p>' +
+            '<span class="feature-item__score">' + traitScores[code].score + ' / 10</span>' +
+          '</div>' +
+          '<p class="feature-item__desc">' + TRAITS[code].description + '</p>' +
+        '</div>';
+      target.appendChild(item);
+    });
   }
 
-  // ----- Result rendering -----
+  function renderMiniFeatures(target, codes, traitScores) {
+    target.innerHTML = '';
+    codes.forEach((code) => {
+      const item = document.createElement('div');
+      item.className = 'mini-feature';
+      item.innerHTML =
+        '<p class="mini-feature__name">' + TRAITS[code].name + '</p>' +
+        '<p class="mini-feature__desc">' + TRAITS[code].description + '</p>' +
+        '<span class="mini-feature__score">' + traitScores[code].score + ' / 10</span>';
+      target.appendChild(item);
+    });
+  }
+
+  function renderInsightList(target, items) {
+    target.innerHTML = '';
+    items.forEach((text) => {
+      const li = document.createElement('li');
+      li.textContent = text;
+      target.appendChild(li);
+    });
+  }
+
+  function renderScoreGroups(traitScores) {
+    const container = $('#score-groups');
+    container.innerHTML = '';
+
+    STAGE_ORDER.forEach((stageKey) => {
+      const stage = STAGES[stageKey];
+      const group = document.createElement('section');
+      group.className = 'score-group';
+
+      const title = document.createElement('h4');
+      title.className = 'score-group__title';
+      title.textContent = stage.step + '｜' + stage.title;
+      group.appendChild(title);
+
+      TRAIT_ORDER[stageKey].forEach((code) => {
+        const row = document.createElement('div');
+        row.className = 'score-row';
+
+        const label = document.createElement('div');
+        label.className = 'score-row__label';
+        label.innerHTML =
+          '<span class="score-row__code">' + code + '</span>' +
+          '<span class="score-row__name">' + TRAITS[code].name + '</span>';
+
+        const bar = document.createElement('div');
+        bar.className = 'score-row__bar';
+        const fill = document.createElement('div');
+        fill.className = 'score-row__fill';
+        fill.style.width = (traitScores[code].score / 10 * 100) + '%';
+        bar.appendChild(fill);
+
+        const value = document.createElement('span');
+        value.className = 'score-row__value';
+        value.textContent = traitScores[code].score + ' / 10';
+
+        row.appendChild(label);
+        row.appendChild(bar);
+        row.appendChild(value);
+        group.appendChild(row);
+      });
+
+      container.appendChild(group);
+    });
+  }
+
   function goToResult() {
     showScreen('loading');
-    // 集計演出（少し待つ）
     setTimeout(() => {
       renderResult();
       showScreen('result');
-    }, 900);
+    }, 700);
   }
 
   function renderResult() {
-    const scores = calculateScores();
-    const ranking = rankTypes(scores);
-    const main = TYPES[ranking[0]];
-    const sub = TYPES[ranking[1]];
-    const diff = scores[ranking[0]] - scores[ranking[1]];
+    const traitScores = calculateTraitScores();
+    const strengthRank = rankTraits(TRAIT_ORDER.strength, traitScores);
+    const motivationRank = rankTraits(TRAIT_ORDER.motivation, traitScores);
+    const typeScores = calculateTypeScores(traitScores);
+    const typeRank = rankTypes(typeScores);
+    const mainType = TYPES[typeRank[0]];
 
-    // hero
-    $('#result-icon').textContent = main.icon;
-    $('#result-title').textContent = main.label;
-    $('#result-catch').textContent = '「' + main.catch + '」';
-    $('#result-headline').textContent = main.headline;
-    $('#result-confidence').textContent = confidenceMessage(diff);
+    $('#result-icon').textContent = mainType.icon;
+    $('#result-title').textContent = mainType.fullLabel;
+    $('#result-catch').textContent = mainType.summary;
+    $('#result-headline').textContent = '強みとやりがいのバランスから見た要約です。';
 
-    // body
-    $('#result-body').textContent = main.body;
+    renderFeatureList($('#result-strengths'), strengthRank.slice(0, 3), traitScores);
+    renderFeatureList($('#result-motivations'), motivationRank.slice(0, 3), traitScores);
 
-    // strengths
-    const tagWrap = $('#result-strengths');
-    tagWrap.innerHTML = '';
-    main.strengths.forEach((s) => {
-      const t = document.createElement('span');
-      t.className = 'tag';
-      t.textContent = '#' + s;
-      tagWrap.appendChild(t);
-    });
+    $('#result-body').textContent = buildIntegratedComment(strengthRank, motivationRank, mainType);
 
-    // scene
-    $('#result-scene').textContent = main.scene;
+    const fitItems = collectTags(
+      [strengthRank[0], strengthRank[1], motivationRank[0], motivationRank[1]],
+      'fitTags'
+    );
+    const loadItems = collectTags(
+      [strengthRank[0], strengthRank[1], motivationRank[0], motivationRank[1]],
+      'loadTags'
+    );
 
-    // sub
-    $('#result-sub').textContent =
-      'サブタイプ：' + sub.label + '\n' + sub.subShort;
+    renderInsightList($('#result-fit'), fitItems);
+    renderInsightList($('#result-load'), loadItems);
 
-    // legend
-    const legend = $('#score-legend');
-    legend.innerHTML = '';
-    TYPE_PRIORITY.forEach((code) => {
-      const t = TYPES[code];
-      const li = document.createElement('li');
-      li.innerHTML =
-        '<span class="legend-swatch" style="background:' + t.color + '"></span>' +
-        '<span class="legend-label">' + t.label + '</span>' +
-        '<span class="legend-score">' + scores[code] + ' / 25</span>';
-      legend.appendChild(li);
-    });
+    renderMiniFeatures($('#result-strengths-extra'), strengthRank.slice(3, 5), traitScores);
+    renderMiniFeatures($('#result-motivations-extra'), motivationRank.slice(3, 5), traitScores);
 
-    // chart
-    drawRadarChart(scores);
+    renderScoreGroups(traitScores);
   }
 
-  // ----- Radar chart -----
-  function drawRadarChart(scores) {
-    const canvas = document.getElementById('radar-chart');
-    if (!canvas || !canvas.getContext) return;
-
-    const dpr = window.devicePixelRatio || 1;
-    const cssSize = 420;
-    canvas.width = cssSize * dpr;
-    canvas.height = cssSize * dpr;
-    canvas.style.width = cssSize + 'px';
-    canvas.style.height = cssSize + 'px';
-
-    const ctx = canvas.getContext('2d');
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.clearRect(0, 0, cssSize, cssSize);
-
-    const cx = cssSize / 2;
-    const cy = cssSize / 2;
-    const radius = cssSize * 0.36;
-    const labels = ['ヒューマンケア', 'イノベーター', 'チームビルダー', 'ビジョナリー'];
-    const codes = ['H', 'I', 'T', 'V'];
-    const angles = codes.map((_, i) => -Math.PI * 3 / 4 + (Math.PI * 2 * i) / codes.length);
-
-    // grid (rings)
-    ctx.lineWidth = 1;
-    for (let level = 1; level <= 5; level++) {
-      const r = (radius * level) / 5;
-      ctx.beginPath();
-      angles.forEach((a, idx) => {
-        const x = cx + Math.cos(a) * r;
-        const y = cy + Math.sin(a) * r;
-        if (idx === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-      });
-      ctx.closePath();
-      ctx.strokeStyle = level === 5 ? '#c8bca9' : '#e6ddd1';
-      ctx.stroke();
-    }
-
-    // axes
-    ctx.strokeStyle = '#dccfbb';
-    angles.forEach((a) => {
-      ctx.beginPath();
-      ctx.moveTo(cx, cy);
-      ctx.lineTo(cx + Math.cos(a) * radius, cy + Math.sin(a) * radius);
-      ctx.stroke();
-    });
-
-    // data polygon (scores: 5–25 → ratio: (s-5)/20 ... but better to use s/25 for cleaner viz)
-    ctx.beginPath();
-    codes.forEach((code, idx) => {
-      const ratio = Math.max(0, Math.min(1, scores[code] / 25));
-      const r = radius * ratio;
-      const a = angles[idx];
-      const x = cx + Math.cos(a) * r;
-      const y = cy + Math.sin(a) * r;
-      if (idx === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-    });
-    ctx.closePath();
-    ctx.fillStyle = 'rgba(45, 106, 122, 0.22)';
-    ctx.fill();
-    ctx.strokeStyle = '#2d6a7a';
-    ctx.lineWidth = 2;
-    ctx.stroke();
-
-    // dots colored per type
-    codes.forEach((code, idx) => {
-      const ratio = Math.max(0, Math.min(1, scores[code] / 25));
-      const r = radius * ratio;
-      const a = angles[idx];
-      const x = cx + Math.cos(a) * r;
-      const y = cy + Math.sin(a) * r;
-      ctx.beginPath();
-      ctx.arc(x, y, 5, 0, Math.PI * 2);
-      ctx.fillStyle = TYPES[code].color;
-      ctx.fill();
-      ctx.strokeStyle = '#fff';
-      ctx.lineWidth = 2;
-      ctx.stroke();
-    });
-
-    // labels
-    ctx.font = 'bold 13px ' + getComputedStyle(document.body).fontFamily;
-    ctx.fillStyle = '#2a3540';
-    ctx.textBaseline = 'middle';
-    angles.forEach((a, idx) => {
-      const lr = radius + 14;
-      const x = cx + Math.cos(a) * lr;
-      const y = cy + Math.sin(a) * lr;
-      const cos = Math.cos(a);
-      ctx.textAlign = cos > 0.1 ? 'left' : cos < -0.1 ? 'right' : 'center';
-      ctx.fillText(labels[idx], x, y);
-    });
-  }
-
-  // ----- Share -----
   async function shareResult() {
-    const scores = calculateScores();
-    const main = TYPES[rankTypes(scores)[0]];
-    const text = '善光会 適性診断テストの結果：' + main.label + '（' + main.catch + '）';
+    const traitScores = calculateTraitScores();
+    const strengthRank = rankTraits(TRAIT_ORDER.strength, traitScores);
+    const typeScores = calculateTypeScores(traitScores);
+    const mainType = TYPES[rankTypes(typeScores)[0]];
+    const text = '善光会 適性診断テストの結果：' + mainType.label + ' / 強み上位：' + strengthRank.slice(0, 2).map((code) => TRAITS[code].name).join('・');
     const url = location.href.split('#')[0];
 
     if (navigator.share) {
       try {
         await navigator.share({ title: '善光会 適性診断テスト', text, url });
         return;
-      } catch (_e) {
-        // fall through to clipboard
+      } catch (_error) {
+        // fallback to clipboard
       }
     }
 
+    const feedback = $('#share-feedback');
     try {
       await navigator.clipboard.writeText(text + ' ' + url);
-      const fb = $('#share-feedback');
-      fb.textContent = '結果テキストとURLをコピーしました';
-      fb.hidden = false;
-      setTimeout(() => { fb.hidden = true; }, 2400);
-    } catch (_e) {
-      const fb = $('#share-feedback');
-      fb.textContent = 'お使いの環境ではシェアに対応していません';
-      fb.hidden = false;
+      feedback.textContent = '結果テキストとURLをコピーしました';
+      feedback.hidden = false;
+      setTimeout(() => {
+        feedback.hidden = true;
+      }, 2400);
+    } catch (_error) {
+      feedback.textContent = 'お使いの環境ではシェアに対応していません';
+      feedback.hidden = false;
     }
   }
 
-  // ----- Restart -----
   function restart() {
     state.currentIndex = 0;
     state.answers = new Array(QUESTIONS.length).fill(null);
+    state.stagePrompt = null;
     showScreen('start');
   }
 
-  // ----- Init -----
   function init() {
+    $('#q-total').textContent = String(QUESTIONS.length);
+    document.querySelector('.progress-bar').setAttribute('aria-valuemax', String(QUESTIONS.length));
+
     $('#btn-start').addEventListener('click', () => showScreen('intro'));
     $('#btn-back-to-start').addEventListener('click', () => showScreen('start'));
     $('#btn-begin').addEventListener('click', () => {
-      state.currentIndex = 0;
-      renderQuestion();
-      showScreen('question');
+      showStagePrompt('strength', 0, 'intro', 0);
     });
+    $('#btn-stage-back').addEventListener('click', goBackFromStagePrompt);
+    $('#btn-stage-next').addEventListener('click', goFromStagePrompt);
     $('#btn-prev').addEventListener('click', goPrev);
     $('#btn-next').addEventListener('click', goNext);
     $('#btn-share').addEventListener('click', shareResult);
     $('#btn-restart').addEventListener('click', restart);
 
-    // Keyboard support: 1〜5 で回答
-    document.addEventListener('keydown', (e) => {
+    document.addEventListener('keydown', (event) => {
       if (!screens.question.classList.contains('is-active')) return;
-      const n = Number(e.key);
-      if (n >= 1 && n <= 5) {
-        e.preventDefault();
-        onSelectAnswer(n);
-      } else if (e.key === 'ArrowLeft') {
-        e.preventDefault();
+
+      const number = Number(event.key);
+      if (number >= 1 && number <= 5) {
+        event.preventDefault();
+        onSelectAnswer(number);
+      } else if (event.key === 'ArrowLeft') {
+        event.preventDefault();
         goPrev();
-      } else if (e.key === 'ArrowRight') {
-        e.preventDefault();
+      } else if (event.key === 'ArrowRight') {
+        event.preventDefault();
         goNext();
       }
     });
   }
 
-  // run
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);
   } else {

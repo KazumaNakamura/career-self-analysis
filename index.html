@@ -3,18 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="善光会で活躍するあなたの強み・やりがいタイプを診断します。所要時間 約3〜5分。" />
+  <meta
+    name="description"
+    content="自分の強みと、仕事でやる気が高まりやすい条件を2段階で整理する善光会の自己分析診断です。所要時間 約4〜6分。"
+  />
   <meta name="theme-color" content="#5b82b1" />
-  <meta property="og:title" content="善光会 適性診断テスト" />
-  <meta property="og:description" content="あなたの「働くやりがい」と強みを4タイプで診断します。" />
+  <meta property="og:title" content="善光会 自己分析診断テスト" />
+  <meta
+    property="og:description"
+    content="強み・行動特性と、やりがい・動機づけを分けて整理できる32問の自己分析診断です。"
+  />
   <meta property="og:type" content="website" />
-  <title>善光会 適性診断テスト</title>
+  <title>善光会 自己分析診断テスト</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <header class="site-header" aria-label="サイトヘッダー">
     <div class="site-header__inner">
-        <a class="site-logo" href="https://www.zenkoukai.jp/" target="_blank" rel="noopener">ZENKOUKAI</a>
+      <a class="site-logo" href="https://www.zenkoukai.jp/" target="_blank" rel="noopener">ZENKOUKAI</a>
       <nav class="site-nav" aria-label="メインメニュー">
         <a href="https://www.zenkoukai.jp/" target="_blank" rel="noopener">法人概要</a>
         <a href="https://www.zenkoukai.jp/service/" target="_blank" rel="noopener">サービス</a>
@@ -25,36 +31,38 @@
   </header>
 
   <main class="app" id="app">
-
-    <!-- ===== スタート画面 ===== -->
     <section class="screen screen--start is-active" id="screen-start" aria-labelledby="start-title">
       <div class="card card--hero">
-        <p class="kicker">SHINKOUKAI APTITUDE TEST</p>
+        <p class="kicker">ZENKOUKAI SELF ANALYSIS</p>
         <h1 id="start-title" class="hero-title">
-          善光会<br />適性診断テスト
+          善光会<br />自己分析診断テスト
         </h1>
         <p class="hero-lead">
-          あなたが「働くこと」に求めるやりがいや強みを診断し、<br class="pc-only" />
-          善光会のどんなフィールドで輝けるかを見つけます。
+          あなたの強みと、仕事でやる気が高まりやすい条件を整理するための診断です。<br class="pc-only" />
+          「何が得意か」と「何で動きやすいか」を分けて見ていきます。
         </p>
         <ul class="hero-meta">
-          <li><span>📝</span>全20問</li>
-          <li><span>⏱</span>約3〜5分</li>
-          <li><span>🎯</span>4タイプ診断</li>
+          <li><span>📝</span>全32問</li>
+          <li><span>⏱</span>約4〜6分</li>
+          <li><span>🧭</span>2段階診断</li>
         </ul>
         <button class="btn btn--primary btn--large" id="btn-start">診断をはじめる</button>
         <p class="hero-note">※ 結果はブラウザ内で計算されます。送信は行いません。</p>
       </div>
     </section>
 
-    <!-- ===== イントロ画面 ===== -->
     <section class="screen screen--intro" id="screen-intro" aria-labelledby="intro-title">
       <div class="card">
         <h2 id="intro-title" class="section-title">はじめる前に</h2>
         <p class="lead">
-          各設問について、5段階で「どの程度自分にあてはまるか」をスライダーで選んでください。<br />
-          深く考えすぎず、<strong>直感</strong>で答えるのがコツです。
+          最近の <strong>授業・バイト・サークル・日常</strong> を思い浮かべながら、<br />
+          各設問について「今の自分にどれくらい近いか」を5段階で選んでください。
         </p>
+        <ul class="intro-guide">
+          <li>理想の自分ではなく、普段の自分に近いほうを選びます。</li>
+          <li>深く考えすぎず、最初に「近い」と感じたものを選びます。</li>
+          <li>はっきり思い出せないときは、無理に寄せず「3」を選んで大丈夫です。</li>
+        </ul>
 
         <div class="intro-scale-preview" aria-label="回答スライダーの見本">
           <p class="intro-scale-label">回答イメージ（1〜5）</p>
@@ -70,40 +78,58 @@
               aria-label="回答イメージ"
             />
             <div class="intro-scale-ticks" aria-hidden="true">
-              <div class="intro-tick intro-tick--edge-start" style="--pos:0%;"><span class="intro-tick-num">1</span><span class="intro-tick-label">まったく<br>あてはまらない</span></div>
-              <div class="intro-tick" style="--pos:25%;"><span class="intro-tick-num">2</span><span class="intro-tick-label">あまり<br>あてはまらない</span></div>
+              <div class="intro-tick intro-tick--edge-start" style="--pos:0%;"><span class="intro-tick-num">1</span><span class="intro-tick-label">かなり<br>ちがう</span></div>
+              <div class="intro-tick" style="--pos:25%;"><span class="intro-tick-num">2</span><span class="intro-tick-label">少し<br>ちがう</span></div>
               <div class="intro-tick" style="--pos:50%;"><span class="intro-tick-num">3</span><span class="intro-tick-label">どちらとも<br>いえない</span></div>
-              <div class="intro-tick" style="--pos:75%;"><span class="intro-tick-num">4</span><span class="intro-tick-label">やや<br>あてはまる</span></div>
-              <div class="intro-tick intro-tick--edge-end" style="--pos:100%;"><span class="intro-tick-num">5</span><span class="intro-tick-label">とてもよく<br>あてはまる</span></div>
+              <div class="intro-tick" style="--pos:75%;"><span class="intro-tick-num">4</span><span class="intro-tick-label">少し<br>近い</span></div>
+              <div class="intro-tick intro-tick--edge-end" style="--pos:100%;"><span class="intro-tick-num">5</span><span class="intro-tick-label">かなり<br>近い</span></div>
             </div>
           </div>
         </div>
 
         <div class="actions">
           <button class="btn btn--ghost" id="btn-back-to-start">戻る</button>
-          <button class="btn btn--primary" id="btn-begin">Q1へ進む</button>
+          <button class="btn btn--primary" id="btn-begin">診断をはじめる</button>
         </div>
       </div>
     </section>
 
-    <!-- ===== 質問画面 ===== -->
+    <section class="screen screen--stage" id="screen-stage" aria-labelledby="stage-title">
+      <div class="card card--stage">
+        <p class="kicker" id="stage-kicker">STEP 1</p>
+        <h2 id="stage-title" class="section-title section-title--stage">第1段階｜強み・行動特性</h2>
+        <p class="lead stage-lead" id="stage-lead"></p>
+        <ul class="stage-points" id="stage-points"></ul>
+        <div class="actions actions--split">
+          <button class="btn btn--ghost" id="btn-stage-back">戻る</button>
+          <button class="btn btn--primary" id="btn-stage-next">次へ進む</button>
+        </div>
+      </div>
+    </section>
+
     <section class="screen screen--question" id="screen-question" aria-labelledby="question-title">
       <div class="progress-wrap">
         <div class="progress-meta">
           <span id="q-current">1</span>
           <span class="progress-divider">/</span>
-          <span id="q-total">20</span>
+          <span id="q-total">32</span>
         </div>
-        <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0">
+        <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="32" aria-valuenow="0">
           <div class="progress-bar__fill" id="progress-fill"></div>
         </div>
       </div>
 
       <div class="card card--question">
+        <div class="question-stage">
+          <p class="question-stage__step" id="question-stage-step">第1段階</p>
+          <p class="question-stage__title" id="question-stage-title">強み・行動特性</p>
+        </div>
+        <p class="question-context" id="question-context">授業・バイト・サークル・日常を思い浮かべてください</p>
         <h2 id="question-title" class="question-text">質問テキスト</h2>
+        <p class="question-tip" id="question-tip">理想の自分ではなく、最近の自分に近いほうを選んでください。</p>
 
         <div class="answer-grid" id="answer-grid">
-          <!-- スライダーUIを script.js から生成 -->
+          <!-- slider UI injected by script.js -->
         </div>
 
         <div class="actions actions--split">
@@ -113,59 +139,72 @@
       </div>
     </section>
 
-    <!-- ===== ローディング画面 ===== -->
     <section class="screen screen--loading" id="screen-loading" aria-labelledby="loading-title">
       <div class="loader">
         <div class="loader__spinner" aria-hidden="true"></div>
-        <h2 id="loading-title" class="loader__title">あなたのタイプを集計しています…</h2>
+        <h2 id="loading-title" class="loader__title">診断結果をまとめています…</h2>
         <p class="loader__sub">少しだけお待ちください</p>
       </div>
     </section>
 
-    <!-- ===== 結果画面 ===== -->
     <section class="screen screen--result" id="screen-result" aria-labelledby="result-title">
       <div class="card card--result-hero">
-        <p class="result-eyebrow" id="result-eyebrow">あなたのタイプは</p>
+        <p class="result-eyebrow">総合タイプ（4タイプ要約）</p>
         <div class="result-icon" id="result-icon" aria-hidden="true">🤝</div>
-        <h2 id="result-title" class="result-type">Type X｜タイプ名</h2>
-        <p class="result-catch" id="result-catch">「キャッチコピー」</p>
-        <p class="result-headline" id="result-headline">ヘッドライン</p>
-        <p class="result-confidence" id="result-confidence">スコア帯メッセージ</p>
+        <h2 id="result-title" class="result-type">Type H｜ヒューマンケア型</h2>
+        <p class="result-catch" id="result-catch">タイプの要約</p>
+        <p class="result-headline" id="result-headline">強みとやりがいのバランスから見た要約です。</p>
       </div>
 
       <div class="card">
-        <h3 class="section-title">診断結果</h3>
-        <p class="result-body" id="result-body">結果文</p>
+        <h3 class="section-title">あなたの強み 上位3つ</h3>
+        <div class="feature-list" id="result-strengths"></div>
       </div>
 
       <div class="card">
-        <h3 class="section-title">あなたの強み</h3>
-        <div class="tag-list" id="result-strengths"></div>
+        <h3 class="section-title">あなたのやりがい源 上位3つ</h3>
+        <div class="feature-list" id="result-motivations"></div>
       </div>
 
       <div class="card">
-        <h3 class="section-title">善光会での活躍場面</h3>
-        <p class="result-scene" id="result-scene"></p>
+        <h3 class="section-title">統合コメント</h3>
+        <p class="result-body" id="result-body"></p>
       </div>
 
       <div class="card">
-        <h3 class="section-title">4タイプ スコアバランス</h3>
-        <div class="chart-wrap">
-          <canvas id="radar-chart" width="480" height="480" aria-label="4タイプのスコアレーダーチャート"></canvas>
+        <h3 class="section-title">力を発揮しやすい環境</h3>
+        <ul class="insight-list" id="result-fit"></ul>
+      </div>
+
+      <div class="card">
+        <h3 class="section-title">負荷がかかりやすい環境</h3>
+        <ul class="insight-list" id="result-load"></ul>
+      </div>
+
+      <div class="card">
+        <h3 class="section-title">補足特徴</h3>
+        <div class="supplement-grid">
+          <section>
+            <h4 class="supplement-title">強みの補足</h4>
+            <div class="mini-feature-list" id="result-strengths-extra"></div>
+          </section>
+          <section>
+            <h4 class="supplement-title">やりがい源の補足</h4>
+            <div class="mini-feature-list" id="result-motivations-extra"></div>
+          </section>
         </div>
-        <ul class="score-legend" id="score-legend"></ul>
       </div>
 
       <div class="card">
-        <h3 class="section-title">サブタイプ</h3>
-        <p class="result-sub" id="result-sub"></p>
+        <h3 class="section-title">16観点のスコア</h3>
+        <div class="score-groups" id="score-groups"></div>
       </div>
 
       <div class="card card--cta">
-        <h3 class="section-title">善光会で、あなたの強みを活かしませんか？</h3>
-        <p class="cta-lead">採用情報・インターンシップの詳細はこちらから。</p>
+        <h3 class="section-title">診断結果をふまえて、善光会の仕事も見てみませんか？</h3>
+        <p class="cta-lead">インターンシップや採用情報の詳細はこちらから確認できます。</p>
         <div class="actions actions--cta">
-          <a class="btn btn--primary" id="btn-recruit" href="https://www.zenkoukai.jp/" target="_blank" rel="noopener">採用サイトを見る</a>
+          <a class="btn btn--primary" id="btn-recruit" href="https://zenkoukai.recruitment.jp/" target="_blank" rel="noopener">採用サイトを見る</a>
           <button class="btn btn--ghost" id="btn-share">結果をシェア</button>
           <button class="btn btn--ghost" id="btn-restart">もう一度診断する</button>
         </div>
@@ -173,10 +212,9 @@
       </div>
 
       <footer class="footer">
-        <p>© 善光会 適性診断テスト</p>
+        <p>© 善光会 自己分析診断テスト</p>
       </footer>
     </section>
-
   </main>
 
   <script src="script.js"></script>
