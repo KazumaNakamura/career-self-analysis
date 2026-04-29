@@ -26,6 +26,36 @@
     motivation: ['I', 'J', 'K', 'L', 'M', 'N', 'O', 'P']
   };
   const TYPE_ORDER = ['H', 'I', 'T', 'V'];
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+  const RING_LEVELS = [2, 4, 6, 8, 10];
+  const TRAIT_CHART_COLORS = {
+    A: '#d7848d',
+    B: '#df936f',
+    C: '#d8a45a',
+    D: '#b9a24f',
+    E: '#84a870',
+    F: '#62a8a8',
+    G: '#6c95c9',
+    H: '#8b8fd1',
+    I: '#5d8ec1',
+    J: '#6b98b9',
+    K: '#52a79e',
+    L: '#79a46f',
+    M: '#b69b4d',
+    N: '#d39a5e',
+    O: '#cf867d',
+    P: '#a189c9'
+  };
+  const STAGE_CHART_STYLES = {
+    strength: {
+      stroke: '#5b82b1',
+      fill: 'rgba(91, 130, 177, 0.18)'
+    },
+    motivation: {
+      stroke: '#d07b81',
+      fill: 'rgba(208, 123, 129, 0.16)'
+    }
+  };
 
   const STAGES = {
     strength: {
@@ -217,8 +247,8 @@
       fullLabel: 'Type H｜ヒューマンケア型',
       label: 'ヒューマンケア型',
       icon: '🤝',
-      color: '#d07b81',
-      summary: '人への配慮や支援の強みが高く、意味や責任を感じられる場で力が出やすいタイプ。',
+      summary: '人への配慮や支援を大切にし、意味や責任を感じられる場で力を発揮できる！',
+      vision: 'あなたの志向と重なる法人ビジョン｜諦めない介護',
       traits: ['A', 'B', 'C', 'I', 'L']
     },
     I: {
@@ -226,8 +256,8 @@
       fullLabel: 'Type I｜イノベーター型',
       label: 'イノベーター型',
       icon: '💡',
-      color: '#5d8ec1',
-      summary: '工夫、分析、主体性が強く、成長や興味、裁量がある場で伸びやすいタイプ。',
+      summary: '工夫や分析、主体性が強く、成長や興味、裁量がある場で伸びていける！',
+      vision: 'あなたの志向と重なる法人ビジョン｜真の介護DXへの挑戦',
       traits: ['D', 'E', 'F', 'J', 'K', 'P']
     },
     T: {
@@ -235,8 +265,8 @@
       fullLabel: 'Type T｜チームビルダー型',
       label: 'チームビルダー型',
       icon: '🏅',
-      color: '#7ea97f',
-      summary: '連携、正確さ、継続性が強く、安定したチーム運営の中で信頼を積み上げやすいタイプ。',
+      summary: '連携や正確さ、継続性があり、安定したチームの中で信頼を積み上げられる！',
+      vision: 'あなたの志向と重なる法人ビジョン｜新たな価値を生み出す組織力の強化',
       traits: ['C', 'G', 'H', 'L', 'O']
     },
     V: {
@@ -244,8 +274,8 @@
       fullLabel: 'Type V｜ビジョナリー型',
       label: 'ビジョナリー型',
       icon: '🌏',
-      color: '#a48fc4',
-      summary: '主体性と俯瞰性を持ち、意味や裁量、挑戦のある場で方向性をつくりやすいタイプ。',
+      summary: '主体性と俯瞰性を持ち、意味や裁量、挑戦のある場で方向性をつくっていける！',
+      vision: 'あなたの志向と重なる法人ビジョン｜社会変革のための訴求と牽引',
       traits: ['D', 'F', 'I', 'M', 'P']
     }
   };
@@ -254,9 +284,9 @@
     { id: 'A-1', trait: 'A', text: '授業やバイトで、相手が話しにくそうにしているときは、すぐ用件に入るより話しやすい空気をつくろうとする。' },
     { id: 'E-1', trait: 'E', text: 'レポート作成や日々の作業を何度かやるうちに、「この順番のほうが楽だな」と工夫することがある。' },
     { id: 'C-1', trait: 'C', text: '授業のグループ課題やサークルの準備では、自分の担当だけでなく全体の進みも気になる。' },
-    { id: 'G-1', trait: 'G', text: '提出や送信の前に、抜けや間違いがないか一度見直すことが多い。' },
+    { id: 'G-1', trait: 'G', text: '課題の提出や送信の前に、抜けや間違いがないか一度見直すことが多い。' },
     { id: 'B-1', trait: 'B', text: '話している相手の表情や返事を見て、「今は伝わっていないかも」と感じることがある。' },
-    { id: 'F-1', trait: 'F', text: '発表や作業がうまくいかなかったとき、「どこでズレたのか」を振り返りたくなる。' },
+    { id: 'F-1', trait: 'F', text: '発表や作業がうまくいかなかったとき、「どこがダメだったのか」を振り返りたくなる。' },
     { id: 'D-1', trait: 'D', text: 'やることが見えたら、「やっておいて」と言われる前に手をつけることが多い。' },
     { id: 'H-1', trait: 'H', text: '目立つ役割でなくても、決めたことをコツコツ続けるのは苦になりにくい。' },
 
@@ -369,8 +399,6 @@
 
     $('#question-stage-step').textContent = stage.step;
     $('#question-stage-title').textContent = stage.title;
-    $('#question-context').textContent = stage.questionContext;
-    $('#question-tip').textContent = stage.questionTip;
     $('#question-title').textContent = question.text;
 
     $('#q-current').textContent = String(current);
@@ -546,7 +574,7 @@
     });
   }
 
-  function buildIntegratedComment(strengthRank, motivationRank, mainType) {
+  function buildIntegratedComment(strengthRank, motivationRank) {
     const strengthA = TRAITS[strengthRank[0]].resultPhrase;
     const strengthB = TRAITS[strengthRank[1]].resultPhrase;
     const motivationA = TRAITS[motivationRank[0]].resultPhrase;
@@ -554,32 +582,8 @@
 
     return [
       'あなたは、' + strengthA + '傾向と、' + strengthB + '傾向が特に表れやすいタイプです。',
-      motivationA + 'ことや、' + motivationB + 'ことがそろうと、持ち味がより発揮されやすくなります。',
-      mainType.summary
+      motivationA + 'ことや、' + motivationB + 'ことがそろうと、持ち味がより発揮されやすくなります。'
     ].join('');
-  }
-
-  function collectTags(codes, field) {
-    const counts = new Map();
-    const firstSeen = new Map();
-
-    codes.forEach((code, codeIndex) => {
-      TRAITS[code][field].forEach((tag, tagIndex) => {
-        if (!counts.has(tag)) {
-          counts.set(tag, 0);
-          firstSeen.set(tag, codeIndex * 10 + tagIndex);
-        }
-        counts.set(tag, counts.get(tag) + 1);
-      });
-    });
-
-    return [...counts.keys()]
-      .sort((left, right) => {
-        const countDiff = counts.get(right) - counts.get(left);
-        if (countDiff !== 0) return countDiff;
-        return firstSeen.get(left) - firstSeen.get(right);
-      })
-      .slice(0, 3);
   }
 
   function renderFeatureList(target, codes, traitScores) {
@@ -600,28 +604,6 @@
     });
   }
 
-  function renderMiniFeatures(target, codes, traitScores) {
-    target.innerHTML = '';
-    codes.forEach((code) => {
-      const item = document.createElement('div');
-      item.className = 'mini-feature';
-      item.innerHTML =
-        '<p class="mini-feature__name">' + TRAITS[code].name + '</p>' +
-        '<p class="mini-feature__desc">' + TRAITS[code].description + '</p>' +
-        '<span class="mini-feature__score">' + traitScores[code].score + ' / 10</span>';
-      target.appendChild(item);
-    });
-  }
-
-  function renderInsightList(target, items) {
-    target.innerHTML = '';
-    items.forEach((text) => {
-      const li = document.createElement('li');
-      li.textContent = text;
-      target.appendChild(li);
-    });
-  }
-
   function renderScoreGroups(traitScores) {
     const container = $('#score-groups');
     container.innerHTML = '';
@@ -636,35 +618,154 @@
       title.textContent = stage.step + '｜' + stage.title;
       group.appendChild(title);
 
+      const body = document.createElement('div');
+      body.className = 'score-group__body';
+
+      const chartWrap = document.createElement('div');
+      chartWrap.className = 'chart-wrap';
+      chartWrap.appendChild(createRadarChart(stageKey, TRAIT_ORDER[stageKey], traitScores));
+      body.appendChild(chartWrap);
+
+      const legendWrap = document.createElement('div');
+      legendWrap.className = 'score-group__legend';
+
+      const note = document.createElement('p');
+      note.className = 'score-note';
+      note.textContent = '外側ほどスコアが高くなります。';
+      legendWrap.appendChild(note);
+
+      const legend = document.createElement('ul');
+      legend.className = 'score-legend';
+
       TRAIT_ORDER[stageKey].forEach((code) => {
-        const row = document.createElement('div');
-        row.className = 'score-row';
-
-        const label = document.createElement('div');
-        label.className = 'score-row__label';
-        label.innerHTML =
-          '<span class="score-row__code">' + code + '</span>' +
-          '<span class="score-row__name">' + TRAITS[code].name + '</span>';
-
-        const bar = document.createElement('div');
-        bar.className = 'score-row__bar';
-        const fill = document.createElement('div');
-        fill.className = 'score-row__fill';
-        fill.style.width = (traitScores[code].score / 10 * 100) + '%';
-        bar.appendChild(fill);
-
-        const value = document.createElement('span');
-        value.className = 'score-row__value';
-        value.textContent = traitScores[code].score + ' / 10';
-
-        row.appendChild(label);
-        row.appendChild(bar);
-        row.appendChild(value);
-        group.appendChild(row);
+        const item = document.createElement('li');
+        item.innerHTML =
+          '<span class="legend-swatch" style="background:' + TRAIT_CHART_COLORS[code] + ';"></span>' +
+          '<span class="legend-code">' + code + '</span>' +
+          '<span class="legend-name">' + TRAITS[code].name + '</span>' +
+          '<span class="legend-score">' + traitScores[code].score + ' / 10</span>';
+        legend.appendChild(item);
       });
+
+      legendWrap.appendChild(legend);
+      body.appendChild(legendWrap);
+      group.appendChild(body);
 
       container.appendChild(group);
     });
+  }
+
+  function createRadarChart(stageKey, codes, traitScores) {
+    const svg = document.createElementNS(SVG_NS, 'svg');
+    const size = 380;
+    const center = size / 2;
+    const radius = 112;
+    const labelRadius = 148;
+    const stageStyle = STAGE_CHART_STYLES[stageKey];
+    const pointValues = codes.map((code) => traitScores[code].score);
+
+    svg.setAttribute('class', 'radar-chart');
+    svg.setAttribute('viewBox', '0 0 ' + size + ' ' + size);
+    svg.setAttribute('role', 'img');
+    svg.setAttribute('aria-label', STAGES[stageKey].title + 'のスコアを表すレーダーチャート');
+
+    const grid = document.createElementNS(SVG_NS, 'g');
+    grid.setAttribute('class', 'radar-chart__grid');
+
+    RING_LEVELS.forEach((level) => {
+      const ring = document.createElementNS(SVG_NS, 'polygon');
+      ring.setAttribute('points', buildPolygonPoints(codes, radius * (level / 10), center, center));
+      grid.appendChild(ring);
+
+      const tickPoint = polarToCartesian(center, center, radius * (level / 10), -Math.PI / 2);
+      const tickLabel = document.createElementNS(SVG_NS, 'text');
+      tickLabel.setAttribute('class', 'radar-chart__scale');
+      tickLabel.setAttribute('x', String(tickPoint.x + 8));
+      tickLabel.setAttribute('y', String(tickPoint.y + 4));
+      tickLabel.textContent = String(level);
+      grid.appendChild(tickLabel);
+    });
+
+    codes.forEach((_code, index) => {
+      const axis = document.createElementNS(SVG_NS, 'line');
+      const endPoint = polarToCartesian(center, center, radius, getAngle(index, codes.length));
+      axis.setAttribute('x1', String(center));
+      axis.setAttribute('y1', String(center));
+      axis.setAttribute('x2', String(endPoint.x));
+      axis.setAttribute('y2', String(endPoint.y));
+      axis.setAttribute('class', 'radar-chart__axis');
+      grid.appendChild(axis);
+    });
+
+    svg.appendChild(grid);
+
+    const area = document.createElementNS(SVG_NS, 'polygon');
+    area.setAttribute('class', 'radar-chart__area');
+    area.setAttribute('points', buildValuePoints(codes, pointValues, radius, center, center));
+    area.setAttribute('stroke', stageStyle.stroke);
+    area.setAttribute('fill', stageStyle.fill);
+    svg.appendChild(area);
+
+    codes.forEach((code, index) => {
+      const valuePoint = polarToCartesian(
+        center,
+        center,
+        radius * (traitScores[code].score / 10),
+        getAngle(index, codes.length)
+      );
+      const marker = document.createElementNS(SVG_NS, 'circle');
+      marker.setAttribute('class', 'radar-chart__point');
+      marker.setAttribute('cx', String(valuePoint.x));
+      marker.setAttribute('cy', String(valuePoint.y));
+      marker.setAttribute('r', '4.5');
+      marker.setAttribute('fill', TRAIT_CHART_COLORS[code]);
+      svg.appendChild(marker);
+
+      const labelPoint = polarToCartesian(center, center, labelRadius, getAngle(index, codes.length));
+      const badge = document.createElementNS(SVG_NS, 'g');
+      badge.setAttribute('class', 'radar-chart__badge');
+      badge.setAttribute('transform', 'translate(' + labelPoint.x + ' ' + labelPoint.y + ')');
+
+      const badgeCircle = document.createElementNS(SVG_NS, 'circle');
+      badgeCircle.setAttribute('r', '12');
+      badgeCircle.setAttribute('fill', TRAIT_CHART_COLORS[code]);
+      badge.appendChild(badgeCircle);
+
+      const badgeText = document.createElementNS(SVG_NS, 'text');
+      badgeText.setAttribute('text-anchor', 'middle');
+      badgeText.setAttribute('dominant-baseline', 'central');
+      badgeText.textContent = code;
+      badge.appendChild(badgeText);
+
+      svg.appendChild(badge);
+    });
+
+    return svg;
+  }
+
+  function buildPolygonPoints(codes, radius, centerX, centerY) {
+    return codes.map((_code, index) => {
+      const point = polarToCartesian(centerX, centerY, radius, getAngle(index, codes.length));
+      return point.x.toFixed(2) + ',' + point.y.toFixed(2);
+    }).join(' ');
+  }
+
+  function buildValuePoints(codes, values, radius, centerX, centerY) {
+    return values.map((value, index) => {
+      const point = polarToCartesian(centerX, centerY, radius * (value / 10), getAngle(index, codes.length));
+      return point.x.toFixed(2) + ',' + point.y.toFixed(2);
+    }).join(' ');
+  }
+
+  function getAngle(index, total) {
+    return (Math.PI * 2 * index / total) - (Math.PI / 2);
+  }
+
+  function polarToCartesian(centerX, centerY, radius, angle) {
+    return {
+      x: centerX + Math.cos(angle) * radius,
+      y: centerY + Math.sin(angle) * radius
+    };
   }
 
   function goToResult() {
@@ -685,28 +786,12 @@
 
     $('#result-icon').textContent = mainType.icon;
     $('#result-title').textContent = mainType.fullLabel;
-    $('#result-catch').textContent = mainType.summary;
-    $('#result-headline').textContent = '強みとやりがいのバランスから見た要約です。';
+    $('#result-type-summary').textContent = mainType.summary;
+    $('#result-catch').textContent = buildIntegratedComment(strengthRank, motivationRank);
+    $('#result-vision').textContent = mainType.vision;
 
     renderFeatureList($('#result-strengths'), strengthRank.slice(0, 3), traitScores);
     renderFeatureList($('#result-motivations'), motivationRank.slice(0, 3), traitScores);
-
-    $('#result-body').textContent = buildIntegratedComment(strengthRank, motivationRank, mainType);
-
-    const fitItems = collectTags(
-      [strengthRank[0], strengthRank[1], motivationRank[0], motivationRank[1]],
-      'fitTags'
-    );
-    const loadItems = collectTags(
-      [strengthRank[0], strengthRank[1], motivationRank[0], motivationRank[1]],
-      'loadTags'
-    );
-
-    renderInsightList($('#result-fit'), fitItems);
-    renderInsightList($('#result-load'), loadItems);
-
-    renderMiniFeatures($('#result-strengths-extra'), strengthRank.slice(3, 5), traitScores);
-    renderMiniFeatures($('#result-motivations-extra'), motivationRank.slice(3, 5), traitScores);
 
     renderScoreGroups(traitScores);
   }
