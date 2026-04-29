@@ -247,8 +247,9 @@
       fullLabel: 'Type H｜ヒューマンケア型',
       label: 'ヒューマンケア型',
       icon: '🤝',
-      summary: '人への配慮や支援を大切にし、意味や責任を感じられる場で力を発揮できる！',
-      vision: 'あなたの志向と重なる法人ビジョン｜諦めない介護',
+      summary: '人への配慮や支援を大切にし、意味や責任を感じられる場で力を発揮する',
+      vision: '01｜諦めない介護',
+      visionDescription: '「お客様自ら感じたり考えたり行動したりし続けること」をサポートし、感動のある豊かな「人間らしく生きる人生」を実現します。',
       traits: ['A', 'B', 'C', 'I', 'L']
     },
     I: {
@@ -256,8 +257,9 @@
       fullLabel: 'Type I｜イノベーター型',
       label: 'イノベーター型',
       icon: '💡',
-      summary: '工夫や分析、主体性が強く、成長や興味、裁量がある場で伸びていける！',
-      vision: 'あなたの志向と重なる法人ビジョン｜真の介護DXへの挑戦',
+      summary: '工夫や分析、主体性が強く、成長や興味、裁量がある場で伸びる',
+      vision: '02｜真の介護DXへの挑戦',
+      visionDescription: '効率化だけでなく、ケアの質の向上と経営の高度化も見据えた、オペレーションモデルのさらなる進化にチャレンジしていきます。',
       traits: ['D', 'E', 'F', 'J', 'K', 'P']
     },
     T: {
@@ -265,8 +267,9 @@
       fullLabel: 'Type T｜チームビルダー型',
       label: 'チームビルダー型',
       icon: '🏅',
-      summary: '連携や正確さ、継続性があり、安定したチームの中で信頼を積み上げられる！',
-      vision: 'あなたの志向と重なる法人ビジョン｜新たな価値を生み出す組織力の強化',
+      summary: '連携や正確さ、継続性があり、安定したチームの中で信頼を積み上げられる',
+      vision: '03｜新たな価値を生み出す組織力の強化',
+      visionDescription: '絶え間ない挑戦と未来像の実現に向け、自ら考えてやり抜く人材力や変化に耐えうる経営力といった総合的な組織力を身に付けます。',
       traits: ['C', 'G', 'H', 'L', 'O']
     },
     V: {
@@ -274,10 +277,93 @@
       fullLabel: 'Type V｜ビジョナリー型',
       label: 'ビジョナリー型',
       icon: '🌏',
-      summary: '主体性と俯瞰性を持ち、意味や裁量、挑戦のある場で方向性をつくっていける！',
-      vision: 'あなたの志向と重なる法人ビジョン｜社会変革のための訴求と牽引',
+      summary: '主体性と俯瞰性を持ち、意味や裁量、挑戦のある場で方向性をつくれる',
+      vision: '04｜社会変革のための訴求と牽引',
+      visionDescription: '持続可能な福祉を形づくるため、私たちの想いと行動を発信するとともに、社会を共振させ変化させるアプローチを追求していきます。',
       traits: ['D', 'F', 'I', 'M', 'P']
     }
+  };
+
+  const INSIGHT_PATTERNS = {
+    strength: [
+      {
+        id: 'human-support',
+        label: '対人支援型',
+        primary: ['A', 'B'],
+        secondary: ['C'],
+        preferredTypes: ['H'],
+        message: '人の気持ちや小さな変化に気づける力は、介護や支援の現場でとても大切な力です。利用者様が安心して過ごせる関係づくりや、周囲と連携しながら支える場面で、あなたの持ち味はきっと活きてきます。'
+      },
+      {
+        id: 'improvement-driver',
+        label: '改善推進型',
+        primary: ['D', 'E', 'F'],
+        preferredTypes: ['I'],
+        message: '必要なことを自分から見つけたり、「もっと良くできるかも」と考えたりできる力は、これからの介護現場にとても必要な力です。日々のケアやチームの動きの中には、小さな工夫でより良くできることがたくさんあります。'
+      },
+      {
+        id: 'stable-operator',
+        label: '安定運営型',
+        primary: ['C', 'G', 'H'],
+        preferredTypes: ['T'],
+        message: '丁寧に確認しながら、必要なことを着実に続けられる力は、利用者様の安心やチームの信頼を支える大切な力です。介護の仕事では、目立つ場面だけでなく、日々の積み重ねが大きな安心につながります。'
+      },
+      {
+        id: 'leading-thinker',
+        label: '牽引発信型',
+        primary: ['D', 'F'],
+        secondary: ['E'],
+        preferredTypes: ['V'],
+        message: '目の前のことに取り組むだけでなく、「なぜこれが必要なのか」「もっと良い形はないか」と考えられる力は、現場を前に進める大切な力です。介護や福祉の仕事には、正解が一つではない場面も多くあります。'
+      },
+      {
+        id: 'balanced',
+        label: 'バランス型',
+        fallback: true,
+        message: '人への配慮、チームでの動き方、工夫する力などを、状況に合わせて使い分けられるところがあなたの持ち味だと思います。介護や支援の現場では、相手や場面に応じて柔軟に動く力がとても大切になります。'
+      }
+    ],
+    motivation: [
+      {
+        id: 'social-purpose',
+        label: '社会的意義共鳴型',
+        primary: ['I', 'L'],
+        secondary: ['O'],
+        preferredTypes: ['H'],
+        message: '「誰かの役に立っている」と感じられることが、あなたの大きな原動力になりやすいのだと思います。善光会の仕事には、利用者様一人ひとりの生活や、その人らしい人生を支える場面がたくさんあります。'
+      },
+      {
+        id: 'growth-challenge',
+        label: '成長挑戦共鳴型',
+        primary: ['J', 'P'],
+        secondary: ['K'],
+        preferredTypes: ['I'],
+        message: '新しいことを学んだり、自分なりに工夫したりすることで、前向きな力が出やすいタイプかもしれません。善光会には、介護の現場経験だけでなく、ケアテックやDX、若手の挑戦など、学びを広げられる取り組みがあります。'
+      },
+      {
+        id: 'stable-foundation',
+        label: '安定基盤共鳴型',
+        primary: ['O', 'N', 'L'],
+        preferredTypes: ['T'],
+        message: '安心できる土台があることで、自分の役割にしっかり向き合いやすいタイプかもしれません。善光会には、働き方や制度、チームで支え合う仕組みなど、落ち着いて仕事に向き合うための基盤があります。'
+      },
+      {
+        id: 'industry-leading',
+        label: '業界牽引共鳴型',
+        primary: ['M', 'P'],
+        secondary: ['I'],
+        preferredTypes: ['V'],
+        message: '目標に向かって前進することや、自分の工夫で成果を出すことにやりがいを感じやすいタイプかもしれません。善光会には、介護業界の課題に向き合いながら、新しい仕組みや支援のあり方に挑戦する姿勢があります。'
+      },
+      {
+        id: 'curious-expansion',
+        label: '探究拡張型',
+        primary: ['K', 'J'],
+        secondary: ['I'],
+        preferredTypes: ['I', 'V'],
+        message: '興味を持ったことを深く知りたい、学びを広げたいという気持ちが、あなたの原動力になりやすいのだと思います。善光会には、高齢者支援、障害福祉、在宅支援、介護テクノロジーなど、さまざまなテーマに触れられる機会があります。'
+      }
+    ]
   };
 
   const QUESTIONS = [
@@ -604,6 +690,68 @@
     });
   }
 
+  function scoreInsightPattern(pattern, rankedCodes, traitScores, mainTypeCode) {
+    const rankWeights = [3.6, 2.4, 1.5];
+    let score = 0;
+    let primaryMatches = 0;
+    let secondaryMatches = 0;
+
+    rankedCodes.slice(0, 3).forEach((code, index) => {
+      const rankWeight = rankWeights[index] || 1;
+      if (pattern.primary && pattern.primary.includes(code)) {
+        primaryMatches += 1;
+        score += (rankWeight * 2.1) + (traitScores[code].score * 0.12);
+      } else if (pattern.secondary && pattern.secondary.includes(code)) {
+        secondaryMatches += 1;
+        score += (rankWeight * 1.15) + (traitScores[code].score * 0.06);
+      }
+    });
+
+    if (pattern.preferredTypes && pattern.preferredTypes.includes(mainTypeCode)) {
+      score += 1.4;
+    }
+
+    return {
+      pattern,
+      score,
+      primaryMatches,
+      secondaryMatches,
+      totalMatches: primaryMatches + secondaryMatches
+    };
+  }
+
+  function selectInsightPattern(stageKey, rankedCodes, traitScores, mainTypeCode) {
+    const patterns = INSIGHT_PATTERNS[stageKey];
+    const scoredPatterns = patterns
+      .map((pattern) => scoreInsightPattern(pattern, rankedCodes, traitScores, mainTypeCode))
+      .sort((left, right) => {
+        if (right.score !== left.score) return right.score - left.score;
+        if (right.primaryMatches !== left.primaryMatches) return right.primaryMatches - left.primaryMatches;
+        return right.totalMatches - left.totalMatches;
+      });
+
+    const best = scoredPatterns[0];
+    const second = scoredPatterns[1];
+    const fallback = patterns.find((pattern) => pattern.fallback);
+
+    if (stageKey === 'strength') {
+      const isAmbiguous = second && (best.score - second.score) < 1.2 && best.primaryMatches <= 1;
+      if (best.totalMatches < 2 || isAmbiguous) {
+        return fallback || best.pattern;
+      }
+    }
+
+    if (stageKey === 'motivation' && best.totalMatches === 0) {
+      return patterns.find((pattern) => pattern.id === 'social-purpose') || best.pattern;
+    }
+
+    return best.pattern;
+  }
+
+  function renderInsightMessage(target, message) {
+    target.textContent = message;
+  }
+
   function renderScoreGroups(traitScores) {
     const container = $('#score-groups');
     container.innerHTML = '';
@@ -783,15 +931,20 @@
     const typeScores = calculateTypeScores(traitScores);
     const typeRank = rankTypes(typeScores);
     const mainType = TYPES[typeRank[0]];
+    const strengthInsight = selectInsightPattern('strength', strengthRank, traitScores, mainType.code);
+    const motivationInsight = selectInsightPattern('motivation', motivationRank, traitScores, mainType.code);
 
     $('#result-icon').textContent = mainType.icon;
     $('#result-title').textContent = mainType.fullLabel;
     $('#result-type-summary').textContent = mainType.summary;
     $('#result-catch').textContent = buildIntegratedComment(strengthRank, motivationRank);
-    $('#result-vision').textContent = mainType.vision;
+    $('#result-vision-title').textContent = mainType.vision;
+    $('#result-vision-desc').textContent = mainType.visionDescription;
 
     renderFeatureList($('#result-strengths'), strengthRank.slice(0, 3), traitScores);
     renderFeatureList($('#result-motivations'), motivationRank.slice(0, 3), traitScores);
+    renderInsightMessage($('#result-scenes-message'), strengthInsight.message);
+    renderInsightMessage($('#result-company-message'), motivationInsight.message);
 
     renderScoreGroups(traitScores);
   }
@@ -834,6 +987,41 @@
     showScreen('start');
   }
 
+  function setupIntroScalePreview() {
+    const slider = $('#intro-scale-range');
+    if (!slider) return;
+
+    const ticks = Array.from(document.querySelectorAll('.intro-scale-ticks .intro-tick'));
+    const updatePreview = () => {
+      const value = Number(slider.value);
+      const ratio = ((value - 1) / 4) * 100;
+      slider.style.background =
+        'linear-gradient(to right,' +
+        ' var(--color-primary) 0%,' +
+        ' var(--color-primary) ' + ratio + '%,' +
+        ' #dce3ec ' + ratio + '%,' +
+        ' #dce3ec 100%)';
+      ticks.forEach((tick) => {
+        tick.classList.toggle('is-active', Number(tick.style.getPropertyValue('--pos').replace('%', '')) === ratio);
+      });
+    };
+
+    slider.addEventListener('input', updatePreview);
+    updatePreview();
+  }
+
+  function openDebugResultIfRequested() {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('debug') !== 'result') return;
+
+    // Deterministic mock answers for quick result-screen checks.
+    state.answers = QUESTIONS.map((_question, index) => (index % 5) + 1);
+    state.currentIndex = QUESTIONS.length - 1;
+    state.stagePrompt = null;
+    renderResult();
+    showScreen('result');
+  }
+
   function init() {
     $('#q-total').textContent = String(QUESTIONS.length);
     document.querySelector('.progress-bar').setAttribute('aria-valuemax', String(QUESTIONS.length));
@@ -865,6 +1053,9 @@
         goNext();
       }
     });
+
+    setupIntroScalePreview();
+    openDebugResultIfRequested();
   }
 
   if (document.readyState === 'loading') {

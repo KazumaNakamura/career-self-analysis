@@ -20,13 +20,14 @@
 <body>
   <header class="site-header" aria-label="サイトヘッダー">
     <div class="site-header__inner">
-      <a class="site-logo" href="https://www.zenkoukai.jp/" target="_blank" rel="noopener">ZENKOUKAI</a>
+      <a class="site-logo" href="https://www.zenkoukai.jp/" target="_blank" rel="noopener" aria-label="善光会">
+        <img src="assets/zenkoukai_logo.jpeg" alt="ZENKOUKAI" />
+      </a>
       <nav class="site-nav" aria-label="メインメニュー">
         <a href="https://www.zenkoukai.jp/" target="_blank" rel="noopener">法人概要</a>
         <a href="https://www.zenkoukai.jp/service/" target="_blank" rel="noopener">サービス</a>
         <a href="https://zenkoukai.recruitment.jp/" target="_blank" rel="noopener">採用情報</a>
       </nav>
-      <a class="site-access" href="https://www.zenkoukai.jp/access/" target="_blank" rel="noopener">アクセス</a>
     </div>
   </header>
 
@@ -47,7 +48,6 @@
           <li><span>🧭</span>2段階診断</li>
         </ul>
         <button class="btn btn--primary btn--large" id="btn-start">診断をはじめる</button>
-        <p class="hero-note">※ 結果はブラウザ内で計算されます。送信は行いません。</p>
       </div>
     </section>
 
@@ -59,8 +59,8 @@
           各設問について「今の自分にどれくらい近いか」を5段階で選んでください。
         </p>
         <ul class="intro-guide">
-          <li>理想の自分ではなく、普段の自分に近いほうを選びます。</li>
-          <li>深く考えすぎず、最初に「近い」と感じたものを選びます。</li>
+          <li>理想の自分ではなく、普段の自分に近いほうを選んでください。</li>
+          <li>深く考えすぎず、最初に「近い」と感じたものを選んでください。</li>
           <li>はっきり思い出せないときは、無理に寄せず「3」を選んで大丈夫です。</li>
         </ul>
 
@@ -68,13 +68,13 @@
           <p class="intro-scale-label">回答イメージ（1〜5）</p>
           <div class="intro-scale-axis">
             <input
+              id="intro-scale-range"
               class="intro-scale-range"
               type="range"
               min="1"
               max="5"
               step="1"
               value="3"
-              disabled
               aria-label="回答イメージ"
             />
             <div class="intro-scale-ticks" aria-hidden="true">
@@ -152,7 +152,11 @@
         <h2 id="result-title" class="result-type">Type H｜ヒューマンケア型</h2>
         <p class="result-type-summary" id="result-type-summary">タイプ要約</p>
         <p class="result-catch" id="result-catch">強みとやりがいから作成した統合コメント</p>
-        <p class="result-vision" id="result-vision">あなたの志向と重なる法人ビジョン</p>
+        <section class="vision-card" aria-labelledby="result-vision-title">
+          <p class="vision-card__label">あなたの志向と重なる法人ビジョン</p>
+          <h3 class="vision-card__title" id="result-vision-title">01｜諦めない介護</h3>
+          <p class="vision-card__desc" id="result-vision-desc">ビジョン説明</p>
+        </section>
       </div>
 
       <div class="card">
@@ -163,6 +167,31 @@
       <div class="card">
         <h3 class="section-title">あなたのやりがい源 上位3つ</h3>
         <div class="feature-list" id="result-motivations"></div>
+      </div>
+
+      <div class="card card--connection">
+        <p class="result-eyebrow">この結果と善光会の接点</p>
+        <h3 class="section-title">力を発揮しやすい場面と、重なりやすい魅力</h3>
+
+        <div class="insight-grid">
+          <section class="insight-panel" aria-labelledby="result-scenes-title">
+            <div class="insight-media" id="result-scenes-media" aria-label="活躍場面の画像を追加できるスペース">
+              <p class="insight-media__label">画像スペース</p>
+              <p class="insight-media__text">ここに、活躍場面をイメージしやすい写真や図版を追加できます。</p>
+            </div>
+            <h4 class="insight-panel__title" id="result-scenes-title">あなたの強みが仕事で生きます</h4>
+            <p class="insight-message" id="result-scenes-message">活躍場面のメッセージ</p>
+          </section>
+
+          <section class="insight-panel" aria-labelledby="result-company-title">
+            <div class="insight-media" id="result-company-media" aria-label="善光会との接点の画像を追加できるスペース">
+              <p class="insight-media__label">画像スペース</p>
+              <p class="insight-media__text">ここに、善光会の現場や取り組みが伝わる画像を追加できます。</p>
+            </div>
+            <h4 class="insight-panel__title" id="result-company-title">やりがいを感じられる環境があります</h4>
+            <p class="insight-message" id="result-company-message">善光会との接点メッセージ</p>
+          </section>
+        </div>
       </div>
 
       <div class="card">
