@@ -668,7 +668,7 @@
 
     return [
       'あなたは、' + strengthA + '傾向と、' + strengthB + '傾向が特に表れやすいタイプです。',
-      motivationA + 'ことや、' + motivationB + 'ことがそろうと、持ち味がより発揮されやすくなります。'
+      motivationA + 'や、' + motivationB + 'がそろうと、持ち味がより発揮されやすくなります。'
     ].join('');
   }
 
